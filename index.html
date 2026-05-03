@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шахматный ход - Интерактивный лендинг</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Шахматная доска -->
+    <div class="chess-board" id="chessBoard">
+        <div class="board-grid">
+            <!-- Клетки доски -->
+            <div class="square" data-square="a8"></div>
+            <div class="square" data-square="b8"></div>
+            <div class="square" data-square="c8"></div>
+            <div class="square" data-square="d8"></div>
+            <div class="square" data-square="e8"></div>
+            <div class="square" data-square="f8"></div>
+            <div class="square" data-square="g8"></div>
+            <div class="square" data-square="h8"></div>
+            
+            <div class="square" data-square="a7"></div>
+            <div class="square" data-square="b7"></div>
+            <div class="square" data-square="c7"></div>
+            <div class="square" data-square="d7"></div>
+            <div class="square" data-square="e7"></div>
+            <div class="square" data-square="f7"></div>
+            <div class="square" data-square="g7"></div>
+            <div class="square" data-square="h7"></div>
+            
+            <div class="square" data-square="a6"></div>
+            <div class="square" data-square="b6"></div>
+            <div class="square" data-square="c6"></div>
+            <div class="square" data-square="d6"></div>
+            <div class="square" data-square="e6"></div>
+            <div class="square" data-square="f6"></div>
+            <div class="square" data-square="g6"></div>
+            <div class="square" data-square="h6"></div>
+            
+            <div class="square" data-square="a5"></div>
+            <div class="square" data-square="b5"></div>
+            <div class="square" data-square="c5"></div>
+            <div class="square" data-square="d5"></div>
+            <div class="square" data-square="e5"></div>
+            <div class="square" data-square="f5"></div>
+            <div class="square" data-square="g5"></div>
+            <div class="square" data-square="h5"></div>
+            
+            <div class="square" data-square="a4"></div>
+            <div class="square" data-square="b4"></div>
+            <div class="square" data-square="c4"></div>
+            <div class="square" data-square="d4"></div>
+            <div class="square" data-square="e4"></div>
+            <div class="square" data-square="f4"></div>
+            <div class="square" data-square="g4"></div>
+            <div class="square" data-square="h4"></div>
+            
+            <div class="square" data-square="a3"></div>
+            <div class="square" data-square="b3"></div>
+            <div class="square" data-square="c3"></div>
+            <div class="square" data-square="d3"></div>
+            <div class="square" data-square="e3"></div>
+            <div class="square" data-square="f3"></div>
+            <div class="square" data-square="g3"></div>
+            <div class="square" data-square="h3"></div>
+            
+            <div class="square" data-square="a2">
+                <div class="piece piece-white pawn" data-piece="wp1" data-section="hero">♟</div>
+            </div>
+            <div class="square" data-square="b2">
+                <div class="piece piece-white pawn" data-piece="wp2" data-section="about">♟</div>
+            </div>
+            <div class="square" data-square="c2">
+                <div class="piece piece-white pawn" data-piece="wp3" data-section="services">♟</div>
+            </div>
+            <div class="square" data-square="d2">
+                <div class="piece piece-white pawn" data-piece="wp4" data-section="portfolio">♟</div>
+            </div>
+            <div class="square" data-square="e2">
+                <div class="piece piece-white pawn" data-piece="wp5" data-section="contacts">♟</div>
+            </div>
+            <div class="square" data-square="f2">
+                <div class="piece piece-white pawn" data-piece="wp6" data-section="testimonials">♟</div>
+            </div>
+            <div class="square" data-square="g2">
+                <div class="piece piece-white pawn" data-piece="wp7" data-section="blog">♟</div>
+            </div>
+            <div class="square" data-square="h2">
+                <div class="piece piece-white pawn" data-piece="wp8" data-section="faq">♟</div>
+            </div>
+
+            <div class="square" data-square="a1">
+                <div class="piece piece-white rook" data-piece="wr1" data-section="hero">♜</div>
+            </div>
+            <div class="square" data-square="b1">
+                <div class="piece piece-white knight" data-piece="wn1" data-section="about">♞</div>
+            </div>
+            <div class="square" data-square="c1">
+                <div class="piece piece-white bishop" data-piece="wb1" data-section="services">♝</div>
+            </div>
+            <div class="square" data-square="d1">
+                <div class="piece piece-white queen" data-piece="wq" data-section="portfolio">♛</div>
+            </div>
+            <div class="square" data-square="e1">
+                <div class="piece piece-white king" data-piece="wk" data-section="contacts">♚</div>
+            </div>
+            <div class="square" data-square="f1">
+                <div class="piece piece-white bishop" data-piece="wb2" data-section="testimonials">♝</div>
+            </div>
+            <div class="square" data-square="g1">
+                <div class="piece piece-white knight" data-piece="wn2" data-section="blog">♞</div>
+            </div>
+            <div class="square" data-square="h1">
+                <div class="piece piece-white rook" data-piece="wr2" data-section="faq">♜</div>
+            </div>
+        </div>
+        
+        <!-- Индикатор хода -->
+        <div class="move-indicator" id="moveIndicator">
+            <span class="move-text">Сделайте ход</span>
+        </div>
+    </div>
+
+    <!-- Контентные секции -->
+    <div class="content-sections">
+        <!-- Главная секция -->
+        <section class="content-section active" id="hero">
+            <div class="section-content">
+                <h1>Шахматный ход</h1>
+                <p class="subtitle">Интерактивный лендинг с уникальной навигацией</p>
+                <p>Каждый клик по фигуре открывает новый раздел. Попробуйте сделать ход!</p>
+            </div>
+        </section>
+
+        <!-- О нас -->
+        <section class="content-section" id="about">
+            <div class="section-content">
+                <h2>О проекте</h2>
+                <p>Это демонстрация концепции интерактивного лендинга, где навигация реализована через метафору шахматной партии.</p>
+                <p>Каждый переход между разделами сопровождается анимацией шахматного хода и взятия фигуры.</p>
+            </div>
+        </section>
+
+        <!-- Услуги -->
+        <section class="content-section" id="services">
+            <div class="section-content">
+                <h2>Наши услуги</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>Веб-разработка</h3>
+                        <p>Создание современных веб-приложений</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Дизайн</h3>
+                        <p>Уникальные дизайн-решения</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Анимации</h3>
+                        <p>Интерактивные анимации и эффекты</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Портфолио -->
+        <section class="content-section" id="portfolio">
+            <div class="section-content">
+                <h2>Портфолио</h2>
+                <p>Здесь будут представлены примеры наших работ.</p>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">Проект 1</div>
+                    <div class="portfolio-item">Проект 2</div>
+                    <div class="portfolio-item">Проект 3</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section class="content-section" id="contacts">
+            <div class="section-content">
+                <h2>Контакты</h2>
+                <p>Свяжитесь с нами для обсуждения вашего проекта.</p>
+                <form class="contact-form">
+                    <input type="text" placeholder="Ваше имя">
+                    <input type="email" placeholder="Email">
+                    <textarea placeholder="Сообщение"></textarea>
+                    <button type="submit">Отправить</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Отзывы -->
+        <section class="content-section" id="testimonials">
+            <div class="section-content">
+                <h2>Отзывы</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p>"Отличная идея и реализация!"</p>
+                        <span>- Клиент 1</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Очень оригинальный подход к навигации."</p>
+                        <span>- Клиент 2</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блог -->
+        <section class="content-section" id="blog">
+            <div class="section-content">
+                <h2>Блог</h2>
+                <p>Последние статьи и новости проекта.</p>
+                <div class="blog-grid">
+                    <article class="blog-post">
+                        <h3>Статья 1</h3>
+                        <p>Краткое описание статьи...</p>
+                    </article>
+                    <article class="blog-post">
+                        <h3>Статья 2</h3>
+                        <p>Краткое описание статьи...</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="content-section" id="faq">
+            <div class="section-content">
+                <h2>Часто задаваемые вопросы</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h3>Как это работает?</h3>
+                        <p>Кликайте на шахматные фигуры на доске, чтобы перейти к соответствующему разделу.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Можно ли настроить под свой проект?</h3>
+                        <p>Конечно! Все элементы можно кастомизировать под ваши нужды.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Кнопка возврата на доску -->
+    <button class="back-to-board" id="backToBoard">← Вернуться к доске</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
